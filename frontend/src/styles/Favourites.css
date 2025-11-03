@@ -1,0 +1,32 @@
+.favourites-page {
+  padding: 4rem 0;
+  min-height: 80vh;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.fav-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #34495e;
+}
+
+.fav-loading,
+.fav-empty {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  margin-top: 2rem;
+}
+
+.fav-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 2rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
