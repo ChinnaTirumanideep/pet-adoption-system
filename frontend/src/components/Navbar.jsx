@@ -82,7 +82,7 @@ export default function Navbar() {
 
           <Link to="/" className="brand" onClick={() => setOpenMobile(false)}>
             <FaPaw className="logo-icon" />{" "}
-            <span className="brand-text">PetAdopt</span>
+            <span className="brand-text">Adopt</span>
           </Link>
         </div>
 
@@ -94,7 +94,7 @@ export default function Navbar() {
           <Link to="/pets" onClick={() => setOpenMobile(false)}>
             Pets
           </Link>
-          {user && (
+          {user && user.role != "ADMIN" && (
             <Link to="/profile" onClick={() => setOpenMobile(false)}>
               My requests
             </Link>
@@ -185,7 +185,7 @@ export default function Navbar() {
                   <Link to="/profile" onClick={() => setOpenUser(false)}>
                     Profile
                   </Link>
-                  <Link to="/favorites" onClick={() => setOpenUser(false)}>
+                  <Link to="/favourites" onClick={() => setOpenUser(false)}>
                     Favorites
                   </Link>
                   {user.role === "ADMIN" && (

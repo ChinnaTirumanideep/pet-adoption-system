@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "../api/api";
 import { getUser } from "../utils/storage";
 import { Link } from "react-router-dom";
+import "../styles/Profile.css";
 
 export default function Profile() {
   const [user] = useState(() => getUser()); // ✅ ensures stable value
@@ -43,23 +44,25 @@ export default function Profile() {
         <p>You have no adoption requests yet.</p>
       ) : (
         <div className="list">
-          {requests.map((r) => (
-            <div key={r.id} className="card">
-              <div className="card-left">
-                <h4>{r.pet?.name || "Unknown pet"}</h4>
-                <p className="meta">
-                  {r.pet?.type} • {r.pet?.breed}
-                </p>
-                <p>{r.message}</p>
-              </div>
-              <div className="card-right">
-                <span className={`status ${r.status.toLowerCase()}`}>
-                  {r.status}
-                </span>
-                <small>{new Date(r.createdAt).toLocaleString()}</small>
-              </div>
-            </div>
-          ))}
+   {requests.map((r) => (
+  <div key={r.id} className="card">
+    <div className="card-left">
+      <img src={r.pet?.imageUrl} alt={r.pet?.name || "Pet image"} />
+      <h4>{r.pet?.name || "Unknown pet"}</h4>
+      <p className="meta">
+        {r.pet?.type} • {r.pet?.breed}
+      </p>
+      <p>{r.message}</p>
+    </div>
+    <div className="card-right">
+      <span className={`status ${r.status?.toLowerCase()}`}>
+        {r.status}
+      </span>
+      <small>{new Date(r.createdAt).toLocaleString()}</small>
+    </div>
+  </div>
+))}
+
         </div>
       )}
 
